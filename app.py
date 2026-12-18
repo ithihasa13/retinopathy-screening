@@ -26,54 +26,62 @@ st.markdown("""
         padding-bottom: 2.5rem;
     }
     .header-bar {
-        border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+        border-bottom: 1px solid rgba(128, 128, 128, 0.35);
         padding-bottom: 1rem;
         margin-bottom: 1.5rem;
     }
     .clinic-title {
         font-size: 1.75rem;
         font-weight: 700;
-        color: #f8fafc;
+        color: var(--text-color);
         margin: 0;
         letter-spacing: -0.02em;
     }
     .clinic-sub {
         font-size: 0.95rem;
-        color: #94a3b8;
+        color: var(--text-color);
+        opacity: 0.78;
         margin: 0.25rem 0 0 0;
     }
     .section-label {
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: #38bdf8;
+        color: #0284c7;
         margin-bottom: 0.6rem;
     }
     .impression-refer {
-        background: rgba(239, 68, 68, 0.1);
-        border: 1px solid rgba(239, 68, 68, 0.35);
-        border-left: 5px solid #ef4444;
+        background: rgba(239, 68, 68, 0.12);
+        border: 1px solid rgba(220, 38, 38, 0.45);
+        border-left: 5px solid #dc2626;
         padding: 1.1rem 1.4rem;
         border-radius: 10px;
         margin: 1rem 0 1.25rem 0;
     }
     .impression-clear {
-        background: rgba(34, 197, 94, 0.1);
-        border: 1px solid rgba(34, 197, 94, 0.35);
-        border-left: 5px solid #22c55e;
+        background: rgba(34, 197, 94, 0.12);
+        border: 1px solid rgba(22, 163, 74, 0.45);
+        border-left: 5px solid #16a34a;
         padding: 1.1rem 1.4rem;
         border-radius: 10px;
         margin: 1rem 0 1.25rem 0;
     }
-    .impression-title {
+    .impression-title-refer {
         font-size: 1.2rem;
         font-weight: 700;
         margin: 0 0 0.25rem 0;
+        color: #dc2626;
+    }
+    .impression-title-clear {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 0 0 0.25rem 0;
+        color: #15803d;
     }
     .impression-body {
         font-size: 0.96rem;
-        color: #e2e8f0;
+        color: var(--text-color);
         margin: 0;
     }
     .priority-badge {
@@ -86,19 +94,19 @@ st.markdown("""
         letter-spacing: 0.03em;
     }
     .priority-high {
-        background: rgba(239, 68, 68, 0.22);
-        color: #fca5a5;
-        border: 1px solid rgba(239, 68, 68, 0.5);
+        background: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #f87171;
     }
     .priority-std {
-        background: rgba(245, 158, 11, 0.2);
-        color: #fcd34d;
-        border: 1px solid rgba(245, 158, 11, 0.45);
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #f59e0b;
     }
     .priority-low {
-        background: rgba(34, 197, 94, 0.2);
-        color: #86efac;
-        border: 1px solid rgba(34, 197, 94, 0.45);
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #4ade80;
     }
     .legend-bar {
         height: 12px;
@@ -110,13 +118,15 @@ st.markdown("""
         display: flex;
         justify-content: space-between;
         font-size: 0.8rem;
-        color: #94a3b8;
+        color: var(--text-color);
+        opacity: 0.75;
     }
     .disclaimer {
         margin-top: 2rem;
         padding-top: 0.85rem;
-        border-top: 1px solid rgba(148, 163, 184, 0.2);
-        color: #64748b;
+        border-top: 1px solid rgba(128, 128, 128, 0.3);
+        color: var(--text-color);
+        opacity: 0.7;
         font-size: 0.82rem;
         text-align: center;
     }
@@ -406,7 +416,7 @@ if res is not None:
         st.markdown(
             f"""
             <div class="impression-refer">
-                <p class="impression-title" style="color:#f87171;">{res['impression']}</p>
+                <p class="impression-title-refer">{res['impression']}</p>
                 <p class="impression-body"><b>Next Step:</b> {res['recommendation']}</p>
                 <span class="priority-badge {res['priority_cls']}">{res['priority']}</span>
             </div>
@@ -428,7 +438,7 @@ if res is not None:
         st.markdown(
             f"""
             <div class="impression-clear">
-                <p class="impression-title" style="color:#4ade80;">{res['impression']}</p>
+                <p class="impression-title-clear">{res['impression']}</p>
                 <p class="impression-body"><b>Next Step:</b> {res['recommendation']}</p>
                 <span class="priority-badge {res['priority_cls']}">{res['priority']}</span>
             </div>
